@@ -1,0 +1,42 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/SandyGround.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/humans/pedestrian/protos/Pedestrian.proto"
+
+WorldInfo {
+  basicTimeStep 8
+  defaultDamping Damping {
+    linear 0.5
+    angular 0.5
+  }
+}
+Viewpoint {
+  orientation -0.13 -0.29 0.94 5.39
+  position -13.6 9.39 8.8
+}
+TexturedBackground {
+  luminosity 3
+  skyColor [
+    0.91 0.97 1
+  ]
+}
+DEF random Floor {
+  size 40 40
+  tileSize 6 6
+  appearance SandyGround {
+  }
+}
+DEF TargetPerson Pedestrian {
+  translation 0 0 1.27
+  controllerArgs [
+    "loop"
+  ]
+}
+Mavic2Pro {
+  supervisor TRUE
+  translation 2 2 0.1
+  controller "drone_controller"
+}
